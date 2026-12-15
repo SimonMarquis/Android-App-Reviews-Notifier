@@ -20,8 +20,10 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-            node-version: lts/Jod
+            node-version: 24
             cache: npm
             cache-dependency-path: functions/package-lock.json
       - run: npm --prefix functions install
+        env:
+          npm_config_engine_strict: true
       - run: npm --prefix functions run lint
